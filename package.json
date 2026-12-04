@@ -20,6 +20,7 @@
     "@darwintree/dsh-llm-mock": "workspace:*",
     "@darwintree/dsh-stage": "workspace:*",
     "@darwintree/dsh-theater": "workspace:*",
+    "@darwintree/dsh-theater-director-prototype": "workspace:*",
     "@darwintree/dsh-theater-example-three-board-gomoku": "workspace:*",
     "@darwintree/dsh-theater-gomoku": "workspace:*",
     "@darwintree/dsh-theater-role-play": "workspace:*",

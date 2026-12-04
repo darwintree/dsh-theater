@@ -139,6 +139,8 @@ describe('DSH bundles and shipped presets', () => {
     const patches = [
       ...await readPatch('example/three-board-gomoku/cordis.patch.yml'),
       ...await readPatch('example/three-board-gomoku/presets/three-board-gomoku.patch.yml'),
+      ...await readPatch('packages/theater-director-prototype/cordis.patch.yml'),
+      ...await readPatch('packages/theater-director-prototype/presets/director-prototype.patch.yml'),
       ...await readPatch('packages/theater-role-play/cordis.patch.yml'),
       ...await readPatch('packages/theater-role-play/presets/role-play-v3.patch.yml'),
       ...await readPatch('packages/theater-gomoku/cordis.patch.yml'),
@@ -180,7 +182,7 @@ describe('DSH bundles and shipped presets', () => {
       await lease[Symbol.asyncDispose]()
     }
 
-    // Disable optional role-play and three-board-gomoku rows independently while core stays live.
+    // Disable optional role-play, director-prototype, and three-board-gomoku rows independently while core stays live.
     const includeEntry = [...ctx.loader.entries()].find(entry => entry.id === includeId)
     expect(includeEntry).toBeDefined()
     await includeEntry!.update({
@@ -188,6 +190,8 @@ describe('DSH bundles and shipped presets', () => {
         path: pathToFileURL(configPath).href,
         patches: [
           ...patches,
+          { id: 'theater-director-prototype', disabled: true },
+          { id: 'preset-director-prototype', disabled: true },
           { id: 'theater-role-play', disabled: true },
           { id: 'preset-role-play-v3', disabled: true },
           { id: 'theater-example-three-board-gomoku', disabled: true },

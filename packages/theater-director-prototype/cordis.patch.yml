@@ -1,0 +1,3 @@
+- insert:
+    - id: theater-director-prototype
+      name: '@darwintree/dsh-theater-director-prototype'

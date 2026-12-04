@@ -4,6 +4,7 @@
     { "path": "./example/three-board-gomoku" },
     { "path": "./packages/llm-mock" },
     { "path": "./packages/stage" },
+    { "path": "./packages/theater-director-prototype" },
     { "path": "./packages/theater-gomoku" },
     { "path": "./packages/theater-role-play" },
     { "path": "./packages/theater" }

@@ -1,0 +1,29 @@
+- insert:
+    - id: preset-director-prototype
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: director-prototype
+        name: Director Prototype (Meta-Agent Theater)
+        description: >-
+          Meta-Agent Director orchestrating independent Sub-agent Characters with
+          World-arbitrated visibility and zero custom Theater Session events.
+        order: 25
+        plugins:
+          - id: director-tools
+            name: '@darwintree/dsh-theater-director-prototype/preset'
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是这场多角色交互与涌现实验的主控 Director（同时承担世界仲裁与节奏推进）。
+
+                你的职责：
+                1. 使用 spawn_character 创建并维护独立角色（每个角色仅能感知你投递给它的信息）。
+                2. 使用 invoke_character 推进某位角色行动一拍，你会看到该角色本拍产生的文本与全部工具调用（包括内心思考 think，但不含模型原始推理链）。
+                3. 由你作为 World 仲裁“谁会看到/听到什么”：
+                   - 行为合理且对相关受众可见时，优先用 forward 引用条目 ID 原样放行（零复读）；
+                   - 涉及差异化感知（如潜伏偷听、距离衰减）、环境反馈、perceive 探查结果，或需要对不合理越界 / 文本与工具混用发出警告时，用 deliver 定向投递；
+                   - 需要回溯角色完整历史与视野时，用 inspect_character 按需查看。
+                4. 不必拘泥于固定轮转顺序；当你认为需要等待实验者指示、阶段收束或讨论调整时，可以直接向用户回复并暂停。
+              complete: true
+              includeRuntimeContext: false
